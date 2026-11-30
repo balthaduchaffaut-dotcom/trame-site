@@ -23,6 +23,12 @@ python3 -m http.server 8767 --directory .
 
 Sur ordinateur, chaque section de l'accueil tient dans la hauteur de l'écran (tailles en `svh`, testé à 1280×720, 1440×800 et 1920×1000) : l'ordinateur du hero apparaît en entier dès l'arrivée. Le visuel des intégrations est une recomposition de « trame konnect » (mêmes tuiles, fils redessinés) : un bandeau large et aplati sous le titre sur ordinateur (`trame-connect-large-*`, 3,6:1, le T plus petit au centre), une version verticale sur mobile et tablette (`trame-connect-portrait-*`). Les pictogrammes de la section « Pour l'arrivant » sont agrandis dans leur case (leur image a une large marge de papier).
 
+## Le renard et la couche pixel (30 novembre 2026, branche `renard-pixels`)
+
+- **Le renard** : mascotte en pixel art, découpée telle quelle dans la planche choisie (pelage pêche, masque et pommettes crème, bout des oreilles et base de la queue noirs). Sprites dans `assets/renard/`. Il court au bout du titre et sur le fil des étapes, respire au pied de l'ordinateur, lit le classeur à l'étape 2 (à la place du croquis), a une idée dans « Une réponse à chaque question », dort sur le formulaire et plante son drapeau sur la signature.
+- **`pixel.css`**, chargé après `site.css` sur les trois pages : coins en escalier (boutons, intercalaires, pastilles), fil en carrés, coches et drapeau pixel, « perles » de pixels sur les bords (coin du hero, intégrations, entrée et coin de l'inscription). Les perles sont des SVG d'un seul tracé par couleur (`assets/pixels/`), sans joint entre pixels voisins. Jamais derrière du texte : le coin du hero disparaît sous 900 px.
+- **Revenir au site sans pixels** : la version précédente est gardée sous le tag `version-sans-pixels` (et la branche `sans-pixels`). Pour l'essentiel, retirer la ligne `pixel.css` des pages et les éléments `.renard*` de `index.html` suffit ; le croquis de l'étape 2 est dans le tag.
+
 ## Sections ajoutées après l'analyse de Weloom (17 novembre 2026)
 
 - **Vos données**, sous le hero : hébergement à Paris (Supabase et Vercel) et aucun entraînement d'IA sur les contenus, confirmés par l'équipe.

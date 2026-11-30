@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" href="assets/illustrations/hero-ma-premiere-semaine-1090.avif" imagesrcset="assets/illustrations/hero-ma-premiere-semaine-720.avif 720w, assets/illustrations/hero-ma-premiere-semaine-1090.avif 1090w" imagesizes="(min-width: 1100px) 700px, (min-width: 900px) 56vw, calc(100vw - 40px)" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pixel.css">
 </head>
 <body class="trame" id="top" data-page="accueil">
 
@@ -40,7 +41,7 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
-      <h1 id="hero-title">Vos recrues opérationnelles <mark>en quelques jours.</mark></h1>
+      <h1 id="hero-title">Vos recrues opérationnelles <mark>en quelques jours.</mark><span class="renard renard--course" aria-hidden="true"><img src="assets/renard/court1.png" alt="" width="206" height="156"><img src="assets/renard/court2.png" alt="" width="206" height="156"><img src="assets/renard/court3.png" alt="" width="206" height="156"><img src="assets/renard/court4.png" alt="" width="206" height="156"></span></h1>
       <div class="hero__text">
         <p class="hero__lead">Le savoir de vos équipes devient le parcours de chaque recrue. <span>Trame rassemble vos documents et ce que savent vos équipes, et prépare chaque arrivée avant le premier jour.</span></p>
         <ul class="ticks">
@@ -60,6 +61,7 @@
             <source type="image/avif" srcset="assets/illustrations/hero-ma-premiere-semaine-720.avif 720w, assets/illustrations/hero-ma-premiere-semaine-1090.avif 1090w" sizes="(min-width: 1100px) 700px, (min-width: 900px) 56vw, calc(100vw - 40px)">
             <img src="assets/illustrations/hero-ma-premiere-semaine-1090.jpg" width="1090" height="920" fetchpriority="high" decoding="async" alt="Un ordinateur portable ouvert sur l'espace Trame d'une recrue : la liste « Ma première semaine » (rencontrer mon équipe, découvrir les outils, ma première mission) et un panneau « Mes ressources ».">
           </picture>
+          <div class="renard-hero" aria-hidden="true"><img class="renard-hero__poussiere" src="assets/pixels/poussiere-hero.svg" alt="" width="240" height="240"><img class="renard-hero__renard" src="assets/renard/assis.png" alt="" width="610" height="660"></div>
           <svg class="hero-steam" viewBox="0 0 1090 920" aria-hidden="true" focusable="false"><path pathLength="100" d="M156 426C141 404 171 386 156 372S141 334 156 318"/><path pathLength="100" d="M182 422C165 396 199 372 182 356S165 310 182 290"/><path pathLength="100" d="M208 426C193 405 223 387 208 374S193 338 208 322"/></svg>
         </div>
       </figure>
@@ -113,6 +115,7 @@
       <div class="weave">
         <svg class="weave__thread" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C133 2 267 2 400 20S667 38 800 20S1067 2 1172 20"/></svg>
         <svg class="weave__flag" viewBox="0 0 28 32" width="28" height="32" aria-hidden="true"><path class="weave__pole" d="M4 30V3"/><path class="weave__cloth" d="M4 4c6-3 10 3 18 0l-3 7 3 6c-8 3-12-3-18 0z"/></svg>
+        <div class="renard-fil" aria-hidden="true"><img class="renard-fil__trainee" src="assets/pixels/trainee.svg" alt="" width="90" height="24"><span class="renard renard--course"><img src="assets/renard/court1.png" alt="" width="206" height="156"><img src="assets/renard/court2.png" alt="" width="206" height="156"><img src="assets/renard/court3.png" alt="" width="206" height="156"><img src="assets/renard/court4.png" alt="" width="206" height="156"></span></div>
         <ol class="steps">
           <li class="step">
             <p class="step__node">01</p>
@@ -128,24 +131,7 @@
           </li>
           <li class="step">
             <p class="step__node">02</p>
-            <svg class="step__art sketch" viewBox="0 0 480 320" aria-hidden="true" focusable="false">
-      <polygon class="sk-tab" points="178.0,48.7 187.2,31.3 224.0,21.3 233.2,33.8" fill="#F6C3A7"/>
-      <polygon class="sk-edge" points="40,138 270,75.9 270,84.9 40,147"/>
-      <polygon class="sk-face" points="40,86 270,23.9 270,75.9 40,138"/>
-      <text x="60" y="130.8" transform="matrix(1 -0.27 0 1 0 0)">Parcours</text>
-      <polygon class="sk-tab" points="248.0,100.7 257.2,83.3 294.0,73.3 303.2,85.8" fill="#F6C3A7"/>
-      <polygon class="sk-edge" points="110,190 340,127.9 340,136.9 110,199"/>
-      <polygon class="sk-face" points="110,138 340,75.9 340,127.9 110,190"/>
-      <text x="130" y="201.7" transform="matrix(1 -0.27 0 1 0 0)">Missions</text>
-      <polygon class="sk-tab" points="318.0,152.7 327.2,135.3 364.0,125.3 373.2,137.8" fill="#F6C3A7"/>
-      <polygon class="sk-edge" points="180,242 410,179.9 410,188.9 180,251"/>
-      <polygon class="sk-face" points="180,190 410,127.9 410,179.9 180,242"/>
-      <text x="200" y="272.6" transform="matrix(1 -0.27 0 1 0 0)">Ressources</text>
-      <polygon class="sk-tab" points="388.0,204.7 397.2,187.3 434.0,177.3 443.2,189.8" fill="#A44023"/>
-      <polygon class="sk-edge" points="250,294 480,231.9 480,240.9 250,303"/>
-      <polygon class="sk-face" points="250,242 480,179.9 480,231.9 250,294"/>
-      <text x="270" y="343.5" transform="matrix(1 -0.27 0 1 0 0)">Tutos</text>
-            </svg>
+            <figure class="step__art art renard-step"><img src="assets/renard/livre.png" width="190" height="244" loading="lazy" decoding="async" alt="Le renard de Trame plongé dans un classeur ouvert : le parcours se prépare."></figure>
             <h3>Préparez un parcours adapté au poste</h3>
             <p>Parcours, missions, ressources, tutos : l'IA de Trame prépare un onboarding sur mesure, que vous relisez et ajustez avant le premier jour. Avant même son arrivée, Trame partage avec la recrue ce que vous choisissez de lui montrer, pour qu'elle arrive en confiance.</p>
             <p class="tag">Parcours sur mesure</p>
@@ -248,7 +234,8 @@
           <h3>Des entraînements sur les vraies tâches</h3>
           <p>Des exercices tirés du travail réel de l'équipe.</p>
         </article>
-        <article class="loom__cell">
+        <article class="loom__cell loom__cell--renard">
+          <span class="renard-idee" aria-hidden="true"><img src="assets/renard/tete.png" alt="" width="184" height="160"><img src="assets/renard/tete-idee.png" alt="" width="208" height="184"></span>
           <picture class="picto"><source type="image/avif" srcset="assets/pictogrammes/picto-reponse-240.avif 240w, assets/pictogrammes/picto-reponse-400.avif 400w" sizes="112px"><img src="assets/pictogrammes/picto-reponse-400.jpg" width="400" height="400" loading="lazy" decoding="async" alt=""></picture>
           <h3>Une réponse à chaque question</h3>
           <p>Quand l'information n'est pas dans les ressources de l'équipe, Trame indique la bonne personne à solliciter.</p>
@@ -327,6 +314,7 @@
           </dl>
         </div>
         <div class="sheet">
+          <img class="renard-dodo" src="assets/renard/dodo.png" alt="" aria-hidden="true" width="232" height="220" loading="lazy">
           <form id="beta-form" class="form" novalidate>
             <div class="field field--full">
               <label for="email">E-mail professionnel <span aria-hidden="true">*</span></label>
@@ -454,6 +442,7 @@
       <span><a href="#mentions" class="open-legal">Mentions légales</a> · <a href="#confidentialite" class="open-legal">Confidentialité</a></span>
     </div>
   </div>
+  <div class="renard-signature" aria-hidden="true"><img src="assets/renard/drapeau.png" alt="" width="286" height="244" loading="lazy"></div>
   <p class="colophon__mark" aria-hidden="true">Trame</p>
 </footer>
 
