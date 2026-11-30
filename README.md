@@ -17,17 +17,47 @@ python3 -m http.server 8767 --directory .
 | `index.html` | Accueil (repris de la landing Trame), formulaire d'inscription, mentions légales et confidentialité. |
 | `cas-usage.html` | Cas d'usage : six moments de l'arrivant (Inès, alternante, personne inventée) et six situations d'entreprise, chacune avec ce que fait Trame et d'où il le sait. Ajoutée le 24 novembre 2026 après l'analyse de Weloom. |
 | `tarifs.html` | Trois formules, estimation selon le nombre d'arrivées, questions fréquentes, bandeau démo. |
-| `site.css`, `site.js` | Styles et comportements communs (menu des petits écrans, mesure, formulaire, estimation, démo, survol du hero). |
+| `site.css`, `site.js` | Styles et comportements communs (menu des petits écrans, mesure, formulaire, estimation, démo, frappe de la bulle du hero). |
 
 ## Mise en page
 
-Sur ordinateur, chaque section de l'accueil tient dans la hauteur de l'écran (tailles en `svh`, testé à 1280×720, 1440×800 et 1920×1000) : l'ordinateur du hero apparaît en entier dès l'arrivée. Le visuel des intégrations est une recomposition de « trame konnect » (mêmes tuiles, fils redessinés) : un bandeau large et aplati sous le titre sur ordinateur (`trame-connect-large-*`, 3,6:1, le T plus petit au centre), une version verticale sur mobile et tablette (`trame-connect-portrait-*`). Les pictogrammes de la section « Pour l'arrivant » sont agrandis dans leur case (leur image a une large marge de papier).
+Sur ordinateur, la scène du hero tient dans la hauteur de l'écran (tailles en `svh`, contrôlé à 1440×800, 1280×720 et 1024×768). Le visuel des intégrations est une recomposition de « trame konnect » (mêmes tuiles, fils redessinés) : un bandeau large et aplati sous le titre sur ordinateur (`trame-connect-large-*`, 3,6:1, le T plus petit au centre), une version verticale sur mobile et tablette (`trame-connect-portrait-*`). Les pictogrammes de la section « Pour l'arrivant » sont agrandis dans leur case (leur image a une large marge de papier).
 
-## Le renard et la couche pixel (30 novembre 2026, branche `renard-pixels`)
+## Direction « Canevas » (30 novembre 2026, branche `canevas`)
 
-- **Le renard** : mascotte en pixel art, découpée telle quelle dans la planche choisie (pelage pêche, masque et pommettes crème, bout des oreilles et base de la queue noirs). Sprites dans `assets/renard/`. Il court au bout du titre et sur le fil des étapes, respire au pied de l'ordinateur, lit le classeur à l'étape 2 (à la place du croquis), a une idée dans « Une réponse à chaque question », dort sur le formulaire et plante son drapeau sur la signature.
-- **`pixel.css`**, chargé après `site.css` sur les trois pages : coins en escalier (boutons, intercalaires, pastilles), fil en carrés, coches et drapeau pixel, « perles » de pixels sur les bords (coin du hero, intégrations, entrée et coin de l'inscription). Les perles sont des SVG d'un seul tracé par couleur (`assets/pixels/`), sans joint entre pixels voisins. Jamais derrière du texte : le coin du hero disparaît sous 900 px.
-- **Revenir au site sans pixels** : la version précédente est gardée sous le tag `version-sans-pixels` (et la branche `sans-pixels`). Pour l'essentiel, retirer la ligne `pixel.css` des pages et les éléments `.renard*` de `index.html` suffit ; le croquis de l'étape 2 est dans le tag.
+Le néo-brutalisme et le pixel du renard partagent une seule grille de 4 px. Le détail est dans `DESIGN.md`.
+
+- **Une feuille de style** : `site.css`, réécrite. `pixel.css` et les perles de `assets/pixels/` ont disparu (il reste `drapeau.svg`, `bord-braise.svg` et quatre coins redessinés sur la grille).
+- **Polices** : Archivo (variable, graisse et largeur) et Jersey 10 (police pixel, grasse), dans `assets/fonts/`, sous licence OFL (`assets/fonts/LICENCES.md`). DM Sans n'est plus chargée.
+- **Pixels de bord** : trois sections ont un ou deux coins qui se défont en points (`assets/pixels/coin-*.svg`, `python3 outils/coins.py`), et le haut des clôtures en braise se défait en points (`assets/pixels/bord-braise.svg`, repris de la première maquette).
+- **Hero** : la scène est construite en HTML (fenêtre « Ma première semaine », question, renard, bulle). L'illustration de l'ordinateur reste dans `assets/illustrations/` mais n'est plus affichée.
+- **Illustrations d'essai** : `assets/illustrations/canevas/` contient les étapes 1 et 3 et « Quand quelqu'un part » ramenées sur la grille par `outils/pixeliser.py`. Les originales n'ont pas bougé. Les prompts pour redessiner les versions définitives sont dans `PROMPTS-VISUELS.md`.
+- **Le renard** : sprites inchangés dans `assets/renard/`. Sa taille se règle par `--rs` (voir `DESIGN.md`).
+
+## Deux versions du site
+
+Le site existe en deux versions complètes. Une seule est en ligne à la fois.
+
+| Version | Ce que c'est | Où elle est | En ligne |
+|---|---|---|---|
+| **Néo-brutaliste de base** | Direction « Classeur » : traits d'encre, ombres franches, illustrations au trait. Ni pixels ni renard. | branche `main`, étiquette `version-sans-pixels` | **oui** (dernier changement le 24 novembre 2026) |
+| **Pixel et renard** | Direction « Canevas » : la même base tissée avec le pixel art, le renard en mascotte. | branche `canevas`, étiquette `version-renard-pixel` | non, conservée |
+
+La branche `renard-pixels` garde le tout premier essai au renard (archive, remplacé par `canevas`).
+
+GitHub Pages publie la branche `main`. Changer de version en ligne, c'est donner à `main` le contenu de l'autre version, par un commit ordinaire (rien n'est effacé, l'historique garde tout) :
+
+```bash
+# mettre en ligne la version pixel et renard
+git checkout main && git read-tree -u --reset canevas && git commit -m "En ligne : version pixel et renard" && git push
+```
+
+```bash
+# revenir à la version néo-brutaliste de base
+git checkout main && git read-tree -u --reset version-sans-pixels && git commit -m "En ligne : version néo-brutaliste de base" && git push
+```
+
+Le site se met à jour en une à deux minutes. Les deux étiquettes et la branche `canevas` ne se suppriment jamais.
 
 ## Sections ajoutées après l'analyse de Weloom (17 novembre 2026)
 
@@ -44,7 +74,7 @@ node outils/verifier.mjs http://127.0.0.1:8767/
 node outils/mesurer.mjs http://127.0.0.1:8767/
 ```
 
-`verifier.mjs` contrôle le débordement, le hero, les visuels, le comparatif, le formulaire, l'absence de requête externe et d'erreur ; `mesurer.mjs` donne la hauteur de chaque section face à l'écran (Chrome requis).
+`verifier.mjs` contrôle, sur les trois pages, le débordement, la scène du hero, les visuels, le comparatif, le formulaire, l'absence de requête externe et d'erreur ; `mesurer.mjs` donne la hauteur de chaque section face à l'écran (Chrome requis).
 
 ## À renseigner (en haut de `site.js`)
 

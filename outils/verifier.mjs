@@ -5,15 +5,15 @@ const BASE = process.argv[2];
 const c = await chrome();
 const out = []; const ok = (n, v, x = '') => out.push(`${v ? 'PASS' : 'FAIL'}  ${n}${x ? '  — ' + x : ''}`);
 try {
-  for (const page of ['index.html', 'tarifs.html']) for (const [w, h, mob] of [[1440, 800, false], [1280, 720, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
+  for (const page of ['index.html', 'tarifs.html', 'cas-usage.html']) for (const [w, h, mob] of [[1440, 800, false], [1280, 720, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     await c.go(BASE + page, w, h, mob);
     const r = JSON.parse(await c.ev(`JSON.stringify({sw:document.documentElement.scrollWidth, h1:document.querySelectorAll('h1').length})`));
     ok(`${page} ${w}×${h} : pas de débordement, un h1`, r.sw === w && r.h1 === 1, JSON.stringify(r));
     if (page !== 'index.html') continue;
-    if (!mob) { const b = await c.ev(`Math.round(document.querySelector('.hero__art img').getBoundingClientRect().bottom)`); ok(`accueil ${w}×${h} : ordinateur du hero entier`, b <= h, `bas ${b}`); }
+    if (!mob) { const b = await c.ev(`Math.round(document.querySelector('.hero__stage').getBoundingClientRect().bottom)`); ok(`accueil ${w}×${h} : scène du hero entière`, b <= h, `bas ${b}`); }
     const img = JSON.parse(await c.ev(`(async()=>{const i=document.querySelector('.board img');i.loading='eager';await i.decode().catch(()=>0);const cv=document.createElement('canvas');cv.width=i.naturalWidth;cv.height=i.naturalHeight;const x=cv.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,cv.width,cv.height).data;let t=0;for(let k=3;k<d.length;k+=4*97){if(d[k]<250)t++}const r=i.getBoundingClientRect();return JSON.stringify({src:i.currentSrc.split('/').pop(),transparent:t,w:Math.round(r.width),h:Math.round(r.height)})})()`));
     ok(`accueil ${w} : intégrations opaques, large sur ordinateur, vertical sur mobile`, img.transparent === 0 && (w >= 900 ? img.w > 3 * img.h : img.h > img.w), JSON.stringify(img));
-    const cmp = JSON.parse(await c.ev(`(()=>{const t=document.querySelector('.compare');return JSON.stringify({rows:t.querySelectorAll('tbody tr').length, scroll:t.scrollWidth>t.clientWidth})})()`));
+    const cmp = JSON.parse(await c.ev(`(()=>{const t=document.querySelector('.compare__scroll');return JSON.stringify({rows:t.querySelectorAll('tbody tr').length, scroll:t.scrollWidth>t.clientWidth})})()`));
     ok(`accueil ${w} : comparatif à 7 lignes${w < 700 ? ', défilable dans son cadre' : ', sans défilement'}`, cmp.rows === 7 && (w < 700 ? true : !cmp.scroll), JSON.stringify(cmp));
   }
   await c.go(BASE + 'tarifs.html', 390, 844, true);
