@@ -261,12 +261,13 @@
 .trame .section--ink{background:var(--ink);color:var(--on-ink)}
 .trame .section--apricot{background:var(--apricot)}
 /* Les coins en pixels : certains angles de section se défont en points (cases de deux unités), jamais tous.
-   Ce sont des fonds : ils passent derrière le contenu. Intégrations : papier en haut à gauche, pêche en bas
-   à droite. Comment ça marche : un petit coin pêche en haut à gauche. Clôtures en braise : pêche en bas à droite.
-   Un coin touche toujours la couleur d'à côté sans trait entre les deux : le fond part du bord extérieur de la
-   section, et la section qui suit un bandeau d'encre ou de braise n'a pas de trait. */
+   Ce sont des fonds : ils passent derrière le contenu. Intégrations : papier en haut à gauche et en bas à droite,
+   comme si la page mordait dans le bandeau. Comment ça marche : un petit coin pêche en haut à gauche. Clôtures en
+   braise : pêche en bas à droite. Un coin touche toujours la couleur d'à côté sans trait entre les deux : le
+   bandeau d'Intégrations n'a pas de trait en haut (son fond part du bord extérieur), et la section qui suit un
+   bandeau d'encre ou de braise n'en a pas non plus. */
 .trame #comment{background:url("assets/pixels/coin-tl-peche-petit.svg") left top / 80px 120px no-repeat}
-.trame #integrations{background:url("assets/pixels/coin-tl-papier.svg") left top / 208px 176px no-repeat,url("assets/pixels/coin-br-peche.svg") right bottom / 208px 176px no-repeat,var(--ink);background-origin:border-box}
+.trame #integrations{background:url("assets/pixels/coin-tl-papier.svg") left top / 208px 176px no-repeat,url("assets/pixels/coin-br-papier.svg") right bottom / 208px 176px no-repeat,var(--ink);background-origin:border-box;border-top-color:transparent}
 .trame :is(#commencer,#demo).section--ink{background:url("assets/pixels/coin-br-peche-2.svg") right bottom / 208px 176px no-repeat,var(--ember)}
 .trame .section--ink+.section{border-top-color:transparent}
 /* Le bord du haut des clôtures en braise se défait en points dans la section qui précède (dessin de la
@@ -278,7 +279,15 @@
 .trame .tab{position:absolute;isolation:isolate;left:calc(var(--gutter) + (100% - 2 * var(--gutter)) * var(--tab-i,0) / 6);top:calc(-1 * var(--section) - var(--rule));translate:calc(-100% * var(--tab-i,0) / 6) -100%;z-index:2;padding:4px 20px;font-family:var(--pix);font-size:var(--pix-label);line-height:40px;letter-spacing:2px;white-space:nowrap;color:var(--ink)}
 .trame .tab::after{content:"";position:absolute;inset:0 0 calc(-1 * var(--rule));z-index:-1;clip-path:var(--notch-tab);box-shadow:inset 0 0 0 var(--u) var(--ink);
   background:linear-gradient(var(--ink),var(--ink)) var(--u) var(--u) / var(--u) var(--u) no-repeat,linear-gradient(var(--ink),var(--ink)) calc(100% - var(--u)) var(--u) / var(--u) var(--u) no-repeat,var(--tab-fill,var(--peach))}
-.trame .tab--last{--tab-fill:var(--ink);color:var(--paper)}
+/* L'intercalaire de clôture est un vrai bouton : le bord de la clôture se défait en points, il n'a plus de trait
+   où se poser. Même dessin que le bouton principal (encre, une marche à chaque coin, ombre pêche), il mène à l'action. */
+.trame .tab--last{translate:calc(-100% * var(--tab-i,0) / 6) -62%;padding:6px 24px;color:var(--paper);text-decoration:none;cursor:pointer;transition:translate 120ms var(--press)}
+.trame .tab--last::after{inset:0;clip-path:var(--notch-1);box-shadow:none;background:var(--ink)}
+.trame .tab--last::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:var(--notch-1);background:var(--peach);translate:var(--u) var(--u);transition:translate 120ms var(--press)}
+.trame .tab--last:hover{translate:calc(-100% * var(--tab-i,0) / 6 - var(--u)) calc(-62% - var(--u))}
+.trame .tab--last:hover::before{translate:calc(2 * var(--u)) calc(2 * var(--u))}
+.trame .tab--last:active{translate:calc(-100% * var(--tab-i,0) / 6 + var(--u)) calc(-62% + var(--u))}
+.trame .tab--last:active::before{translate:0 0}
 @media (max-width:420px){.trame .tab{padding-inline:12px;font-size:28px;line-height:32px;letter-spacing:1.5px}}
 .trame .lede{display:grid;gap:20px 72px;margin-bottom:clamp(40px,4.6vw,76px)}
 .trame .lede h2{max-width:16em}

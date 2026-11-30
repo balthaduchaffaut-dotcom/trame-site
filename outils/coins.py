@@ -41,6 +41,6 @@ def coin(nom, cols, rows, angle, couleur, graine, portee=1.0):
 
 if __name__ == '__main__':
     coin('coin-tl-papier', 26, 22, 'tl', PAPIER, 11)        # Intégrations, en haut à gauche
-    coin('coin-br-peche', 26, 22, 'br', PECHE, 23)          # Intégrations, en bas à droite
+    coin('coin-br-papier', 26, 22, 'br', PAPIER, 23)        # Intégrations, en bas à droite
     coin('coin-br-peche-2', 26, 22, 'br', PECHE, 41)        # clôtures en braise, en bas à droite
     coin('coin-tl-peche-petit', 10, 15, 'tl', PECHE, 5)     # Comment ça marche, en haut à gauche

@@ -100,7 +100,7 @@ Mêmes points d'intégration que la landing : chaque événement est poussé dan
 | Événement | Quand | Paramètres |
 |---|---|---|
 | `page_view` | chargement d'une page | — |
-| `signup_cta_click` | clic sur « Commencer gratuitement » | `placement` : `nav`, `hero`, `integrations`, `footer`, `tarifs-haut`, `tarifs-bas` |
+| `signup_cta_click` | clic sur « Commencer gratuitement » | `placement` : `nav`, `hero`, `integrations`, `footer`, `tarifs-haut`, `tarifs-bas`, `cas-usage-bas`, `cas-usage-intercalaire` |
 | `plan_cta_click` | clic sur le bouton d'une formule | `plan` : `decouverte`, `equipe`, `entreprise` |
 | `demo_click` | clic sur « Réserver une démo » | `placement`, `configured` (lien renseigné ou non) |
 | `estimator_use` | première utilisation de l'estimation | — |

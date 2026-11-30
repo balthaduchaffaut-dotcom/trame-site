@@ -93,9 +93,11 @@ components:
   intercalaire:
     fill: "{colors.peche}"
     typography: "{typography.pixel-label}"
-  intercalaire-dernier:
+  intercalaire-de-cloture:
     fill: "{colors.encre}"
     textColor: "{colors.papier}"
+    shadow: "4px 4px {colors.peche}"
+    note: "un lien en forme de bouton"
   bulle:
     fill: "{colors.papier}"
     typography: "{typography.pixel-label}"
@@ -184,9 +186,10 @@ Traits : 4 px pour la structure (sections, bandeau, contours), 2 px pour le dét
 
 ## Components
 
-- **Coins en pixels** : certains angles de section se défont en points (cases de 8 px), pleins dans l'angle puis de plus en plus clairsemés. Ils reprennent les coins de la première maquette au renard, redessinés sur la grille. Trois emplacements, pas plus : Intégrations (papier en haut à gauche, pêche en bas à droite), « Comment ça marche » (petit coin pêche en haut à gauche), clôtures en braise (pêche en bas à droite). Ce sont des fonds (`assets/pixels/coin-*.svg`, produits par `outils/coins.py`) : ils passent derrière le contenu et jamais derrière du texte. Un coin n'est jamais cerné : le coin papier d'Intégrations part du bord extérieur du bandeau et se fond dans la page au-dessus, et aucun trait ne passe sous un coin pêche.
+- **Coins en pixels** : certains angles de section se défont en points (cases de 8 px), pleins dans l'angle puis de plus en plus clairsemés. Ils reprennent les coins de la première maquette au renard, redessinés sur la grille. Trois emplacements, pas plus : Intégrations (papier en haut à gauche et en bas à droite, comme si la page mordait dans le bandeau), « Comment ça marche » (petit coin pêche en haut à gauche), clôtures en braise (pêche en bas à droite). Ce sont des fonds (`assets/pixels/coin-*.svg`, produits par `outils/coins.py`) : ils passent derrière le contenu et jamais derrière du texte. Un coin n'est jamais cerné : le bandeau d'Intégrations n'a pas de trait en haut, ses coins papier se fondent dans la page au-dessus et en dessous, et aucun trait ne passe sous le coin pêche d'une clôture.
 - **Bord de clôture** : le haut des clôtures en braise (inscription, démo) se défait en points dans la section qui précède, sur 72 px. C'est le dessin de la première maquette au renard (`assets/pixels/bord-braise.svg`), agrandi d'un tiers pour que ses points fassent 8 px. C'est le seul bord traité ainsi. Une lisière plus tranchée, essayée le 30 novembre 2026, a été écartée : elle faisait une ligne de toits.
-- **Intercalaire** : onglet pêche en marches posé sur le bord de section, en police pixel 37 px. Sa position avance de gauche à droite d'une section à l'autre (`--tab-i`, de 0 à 6). Le dernier est à l'encre.
+- **Intercalaire** : onglet pêche en marches posé sur le bord de section, en police pixel 37 px. Sa position avance de gauche à droite d'une section à l'autre (`--tab-i`, de 0 à 6).
+- **Intercalaire de clôture** : au-dessus d'une clôture en braise, le bord se défait en points et l'onglet n'a plus de trait où se poser. C'est donc un vrai bouton, du même dessin que le bouton principal (encre, une marche à chaque coin, ombre pêche, soulèvement au survol), à cheval sur le bord. Il mène à l'action de la clôture : le champ e-mail sur l'accueil, la page d'inscription depuis les cas d'usage, la prise de démo sur les tarifs.
 - **La scène du hero** : une fenêtre construite en HTML (plus d'image) montre « Ma première semaine » de Camille, avec une étape faite, une en cours, une à venir et une jauge de cases. Elle est posée sur le canevas de points pêche. Dessous, la question de la recrue (étiquette pêche), le renard assis et sa bulle : la réponse s'écrit lettre à lettre une seule fois, puis cite sa source. Toute la scène est une image pour les lecteurs d'écran (`role="img"` et description).
 - **Le renard** : sprites découpés tels quels dans la planche, jamais redessinés (`assets/renard/`). Le dessin n'a pas de grille régulière ; on cale donc son **épaisseur de trait** sur l'unité. `--rw` est la largeur à laquelle son trait vaut 4 px, `--rs` le multiplie (1,5 ou 2). Cinq apparitions : assis dans le hero, courant sur le fil, lisant à l'étape 2, endormi sur le formulaire, drapeau planté sur la signature. Il n'apparaît pas à côté des pictogrammes au trait : les deux dessins jurent.
 - **Bulle** : boîte papier à une marche, ombre d'encre de 4 px, queue en escalier, texte en police pixel 37 px sur 40. La source est en Archivo 14 px sous un trait fin. Une bulle porte une phrase utile, jamais une blague.
