@@ -21,7 +21,7 @@ python3 -m http.server 8767 --directory .
 
 ## Mise en page
 
-Sur ordinateur, la scène du hero tient dans la hauteur de l'écran (tailles en `svh`, contrôlé à 1440×800, 1280×720 et 1024×768). Le visuel des intégrations est une recomposition de « trame konnect » (mêmes tuiles, fils redessinés) : un bandeau large et aplati sous le titre sur ordinateur (`trame-connect-large-*`, 3,6:1, le T plus petit au centre), une version verticale sur mobile et tablette (`trame-connect-portrait-*`). Les pictogrammes de la section « Pour l'arrivant » sont agrandis dans leur case (leur image a une large marge de papier).
+Sur ordinateur, la scène du hero tient dans la hauteur de l'écran (tailles en `svh`, contrôlé à 1440×800, 1280×720 et 1024×768). Le tableau des intégrations est construit en HTML (`.konnect`) : six outils de chaque côté du symbole sur ordinateur, le symbole en haut et quatre colonnes sur mobile et tablette. Les logos viennent de « trame konnect » (`python3 outils/logos.py`).
 
 ## Direction « Canevas » (30 novembre 2026, branche `canevas`)
 
@@ -31,7 +31,9 @@ Le néo-brutalisme et le pixel du renard partagent une seule grille de 4 px. Le 
 - **Polices** : Archivo (variable, graisse et largeur) et Jersey 10 (police pixel, grasse), dans `assets/fonts/`, sous licence OFL (`assets/fonts/LICENCES.md`). DM Sans n'est plus chargée.
 - **Pixels de bord** : trois sections ont un ou deux coins qui se défont en points (`assets/pixels/coin-*.svg`, `python3 outils/coins.py`), et le haut des clôtures en braise se défait en points (`assets/pixels/bord-braise.svg`, repris de la première maquette).
 - **Hero** : la scène est construite en HTML (fenêtre « Ma première semaine », question, renard, bulle). L'illustration de l'ordinateur reste dans `assets/illustrations/` mais n'est plus affichée.
-- **Illustrations d'essai** : `assets/illustrations/canevas/` contient les étapes 1 et 3 et « Quand quelqu'un part » ramenées sur la grille par `outils/pixeliser.py`. Les originales n'ont pas bougé. Les prompts pour redessiner les versions définitives sont dans `PROMPTS-VISUELS.md`.
+- **Illustrations et pictogrammes en pixel art** (1er décembre 2026) : dessinés avec ChatGPT à partir de `PROMPTS-VISUELS.md`, recalés sur leur grille par `outils/recaler.py`. `assets/illustrations/canevas/` contient les étapes 1 et 3 et « Quand quelqu'un part » ; `assets/pictogrammes/pixel/` les neuf pictogrammes (planche C). Les images sources sont à côté du dépôt, dans `../identite-et-design/illustrations-chatgpt/`. Les dessins au trait d'avant n'ont pas bougé.
+- **Renard** : quatre poses de plus dans `assets/renard/` (`pointe`, `loupe`, `fiche`, `salue`), tirées de la seconde planche par `outils/poses.py`. Seule `salue` est affichée : le renard du formulaire se réveille quand l'inscription est envoyée.
+- **Image de partage** : `assets/partage.png` (balises `og:image` des trois pages), refaite par `node outils/partage.mjs http://127.0.0.1:8767/`. Son adresse est celle du site en ligne : elle ne répond que lorsque cette version est publiée, et les aperçus de lien déjà mis en cache ailleurs peuvent mettre du temps à changer.
 - **Le renard** : sprites inchangés dans `assets/renard/`. Sa taille se règle par `--rs` (voir `DESIGN.md`).
 
 ## Deux versions du site
@@ -40,22 +42,24 @@ Le site existe en deux versions complètes. Une seule est en ligne à la fois.
 
 | Version | Ce que c'est | Où elle est | En ligne |
 |---|---|---|---|
-| **Néo-brutaliste de base** | Direction « Classeur » : traits d'encre, ombres franches, illustrations au trait. Ni pixels ni renard. | branche `main`, étiquette `version-sans-pixels` | **oui** (dernier changement le 24 novembre 2026) |
-| **Pixel et renard** | Direction « Canevas » : la même base tissée avec le pixel art, le renard en mascotte. | branche `canevas`, étiquette `version-renard-pixel` | non, conservée |
+| **Pixel et renard** | Direction « Canevas » : la même base tissée avec le pixel art, le renard en mascotte. | branche `canevas` | **oui**, depuis le 1er décembre 2026 |
+| **Néo-brutaliste de base** | Direction « Classeur » : traits d'encre, ombres franches, illustrations au trait. Ni pixels ni renard. | branche `sans-pixels`, étiquette `version-sans-pixels` | non, conservée (en ligne jusqu'au 1er décembre 2026) |
 
 La branche `renard-pixels` garde le tout premier essai au renard (archive, remplacé par `canevas`).
 
-GitHub Pages publie la branche `main`. Changer de version en ligne, c'est donner à `main` le contenu de l'autre version, par un commit ordinaire (rien n'est effacé, l'historique garde tout) :
-
-```bash
-# mettre en ligne la version pixel et renard
-git checkout main && git read-tree -u --reset canevas && git commit -m "En ligne : version pixel et renard" && git push
-```
+GitHub Pages publie la branche `main`, qui ne sert qu'à cela : on travaille sur `canevas` ou sur `sans-pixels`, jamais sur `main`. Changer de version en ligne, c'est donner à `main` le contenu de l'autre version, par un commit ordinaire (rien n'est effacé, l'historique garde tout). Depuis ce dossier :
 
 ```bash
 # revenir à la version néo-brutaliste de base
-git checkout main && git read-tree -u --reset version-sans-pixels && git commit -m "En ligne : version néo-brutaliste de base" && git push
+git fetch && git checkout main && git pull && git read-tree -u --reset origin/sans-pixels && git commit -m "En ligne : version néo-brutaliste de base" && git push && git checkout canevas
 ```
+
+```bash
+# remettre en ligne la version pixel et renard (avec les derniers changements poussés sur canevas)
+git fetch && git checkout main && git pull && git read-tree -u --reset origin/canevas && git commit -m "En ligne : version pixel et renard" && git push && git checkout canevas
+```
+
+L'étiquette `version-renard-pixel` marque le premier état complet de Canevas (30 novembre 2026), `version-sans-pixels` l'état figé de la version de base.
 
 Le site se met à jour en une à deux minutes. Les deux étiquettes et la branche `canevas` ne se suppriment jamais.
 

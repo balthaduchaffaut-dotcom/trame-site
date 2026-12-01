@@ -120,7 +120,7 @@
     if (!email.value || !email.checkValidity()) { email.setAttribute('aria-invalid', 'true'); emailErr.textContent = 'Indiquez une adresse e-mail valide, par exemple prenom@entreprise.fr.'; email.focus(); track('signup_form_error', { error_type: 'invalid_email' }); return; }
     if (!consent.checked) { consent.setAttribute('aria-invalid', 'true'); consentErr.textContent = 'Cochez la case d\'accord pour que nous puissions vous recontacter.'; consent.focus(); track('signup_form_error', { error_type: 'missing_consent' }); return; }
     if (f._gotcha.value) return;
-    var done = function(){ document.getElementById('ok-mail').textContent = email.value; f.hidden = true; var ok = document.getElementById('form-ok'); ok.hidden = false; ok.focus(); };
+    var done = function(){ document.getElementById('ok-mail').textContent = email.value; f.hidden = true; var ok = document.getElementById('form-ok'); ok.hidden = false; var sheet = f.closest('.sheet'); if (sheet) sheet.classList.add('is-ok'); ok.focus(); };
     if (ENDPOINT.indexOf('VOTRE_ID') !== -1) { say('Aperçu : le formulaire sera relié à votre boîte mail une fois l\'identifiant Formspree renseigné.', false); track('signup_form_error', { error_type: 'endpoint_not_configured' }); return; }
     btn.disabled = true; btn.textContent = 'Envoi…'; say('', false);
     fetch(ENDPOINT, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })

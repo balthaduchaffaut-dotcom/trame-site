@@ -7,23 +7,36 @@ Ces prompts servent à redessiner les visuels de Trame dans la direction « Cane
 1. Ouvrez une conversation ChatGPT et joignez **la planche du renard** (l'image d'origine). Elle fixe le style : épaisseur du trait, couleurs, taille des pixels.
 2. Collez le **bloc de style** ci-dessous une seule fois, au début.
 3. Collez ensuite un prompt de visuel à la fois. Demandez deux ou trois variantes et gardez la plus lisible en petit.
-4. Enregistrez l'image choisie en PNG et déposez-la dans `assets/illustrations/sources/`.
-5. ChatGPT ne dessine jamais une grille parfaitement régulière. Le script du projet recale l'image sur la grille et la palette exactes :
+4. Enregistrez l'image choisie en PNG et déposez-la dans `../identite-et-design/illustrations-chatgpt/` (à côté du dépôt : ces images pèsent plus d'un mégaoctet chacune).
+5. ChatGPT ne dessine jamais une grille parfaitement régulière. Le script du projet retrouve la grille du dessin et ramène ses teintes à la palette, sans rééchantillonner :
 
 ```bash
-python3 outils/pixeliser.py assets/illustrations/sources/01-recueillir.png assets/illustrations/canevas/01-recueillir.png 92
+python3 outils/recaler.py "../identite-et-design/illustrations-chatgpt/01_Illustrations_site/01_Livre_dialogues_vers_fiches.png" assets/illustrations/canevas/01-recueillir.png --pas 10.8
 ```
 
-Le dernier nombre est la largeur en cases. Sur le site, une case vaut 4 px : 92 cases font 368 px de large.
+`--pas` est la taille d'une case dans l'image source, en pixels : la moitié de l'épaisseur du trait (le trait fait deux cases). Le script affiche le nombre de colonnes obtenu : c'est la valeur de `--c` sur l'image dans la page, et le site l'affiche à 2, 3 ou 4 px la case.
 
-| Visuel | Fichier de sortie | Largeur en cases | Format à demander |
-|---|---|---|---|
-| Étape 1, recueillir | `canevas/01-recueillir.png` | 92 | 3:2 |
-| Étape 3, accompagner | `canevas/03-accompagner.png` | 92 | 3:2 |
-| Quand quelqu'un part | `canevas/04-transmettre.png` | 152 | 3:2 |
-| Intégrations (fond seul) | à intégrer à la main | 280 | 7:2 |
-| Pictogrammes (9) | `pictogrammes/` | 32 chacun | 1:1 |
-| Nouvelles poses du renard | `assets/renard/` | ne pas recaler | planche |
+Ce qui est en place depuis le 1er décembre 2026 :
+
+| Visuel | Source (dossier `illustrations-chatgpt`) | Fichier du site | `--pas` | Cases |
+|---|---|---|---|---|
+| Étape 1, recueillir | `01_Illustrations_site/01_Livre…` | `canevas/01-recueillir.png` | 10.8 | 120 × 84 |
+| Étape 3, accompagner | `01_Illustrations_site/02_Carte…` | `canevas/03-accompagner.png` | 16.2 | 55 × 34 |
+| Quand quelqu'un part | `01_Illustrations_site/03_Boite…` | `canevas/04-transmettre.png` | 9 | 172 × 85 |
+| Pictogrammes (9) | `03_Pictogrammes/05_Planche…_C` | `pictogrammes/pixel/*.png` | 7.6 | 33 à 44 de large |
+| Intégrations (fond) | `01_Illustrations_site/04_Connexions…` | modèle du tableau `.konnect`, refait en HTML | | |
+| Renard, quatre poses | `02_Mascotte_renard/01_Renard_six_poses` | `assets/renard/{pointe,loupe,fiche,salue}.png` | `outils/poses.py` | |
+| Bannière | `04_Banniere/…` | modèle de `assets/partage.png` | `outils/partage.mjs` | |
+
+Une planche de pictogrammes se découpe d'un coup :
+
+```bash
+python3 outils/recaler.py "../identite-et-design/illustrations-chatgpt/03_Pictogrammes/05_Planche_pictogrammes_3x3_C.png" assets/pictogrammes/pixel 3x3 parcours,missions,ressources,entrainements,reponse,codes,manager,arrivant,entreprise --pas 7.6
+```
+
+Pour essayer une autre planche (A, B ou D), changez le nom du fichier, puis reportez dans `index.html` le nombre de colonnes que le script affiche pour chaque pictogramme.
+
+**Ce que ChatGPT a rendu, à savoir pour la suite.** Les dessins sortent en bien plus gros pixels que demandé : 60 cases de large pour le livre, 29 pour la carte, une vingtaine par pictogramme. C'est très bien pour les pictogrammes et la carte. Le livre est plus fin que ses voisins : pour le refaire au même grain, demandez « environ 32 pixels de large, un trait d'un pixel, très peu de détails ». Les planches de pictogrammes en grille 3 × 3 donnent une série plus régulière que neuf demandes séparées.
 
 ## Bloc de style (à coller une fois)
 
@@ -114,7 +127,13 @@ Six poses, chacune vue de face ou de trois quarts :
 6. Le renard saute de joie, les deux pattes avant levées.
 ```
 
-Après découpe, mesurez l'épaisseur du contour de chaque pose : c'est elle qui fixe sa taille d'affichage (`--rw` dans `site.css`, la largeur à laquelle le contour vaut 4 px).
+La planche revient au trait, sans couleur. Le script la découpe, remplit le pelage en pêche, pose les pommettes et affiche l'épaisseur du contour de chaque pose, qui fixe sa taille d'affichage (`--rw` dans `site.css`, la largeur à laquelle le contour vaut 4 px) :
+
+```bash
+python3 outils/poses.py "../identite-et-design/illustrations-chatgpt/02_Mascotte_renard/01_Renard_six_poses.png" assets/renard 3x2 pointe,loupe:.80:.42,fiche:.62:.72,salue,-,-
+```
+
+Sur la planche du 1er décembre 2026, les poses 5 (tête penchée) et 6 (saut) s'écartent du renard d'origine : tête déformée, yeux en arcs, trait plus fin. Elles ne sont pas dans le site. Pour les refaire, ajoutez : « garde la tête droite et les deux yeux en traits verticaux, exactement comme sur la référence ».
 
 ## Image de partage (og:image)
 
@@ -122,7 +141,7 @@ Après découpe, mesurez l'épaisseur du contour de chaque pose : c'est elle qui
 Image au format 1200 × 630. Fond uni blanc cassé #FFFCF6 couvert d'une grille régulière de petits points carrés pêche #F6C3A7 très espacés. À droite, le renard de la planche jointe, assis, grand, strictement identique à la référence. À gauche, un grand espace vide pour un titre que j'ajouterai moi-même. Aucun texte dans l'image. Même style que la série.
 ```
 
-Le titre (« Préparez chaque arrivée ») et le logo s'ajoutent ensuite en Archivo, hors de ChatGPT.
+Le titre (« Préparez chaque arrivée ») et le logo s'ajoutent ensuite en Archivo, hors de ChatGPT. Dans le site, l'image de partage est composée par `outils/partage.html` avec le renard en couleur du hero ; la bannière de ChatGPT en a donné la composition.
 
 ## Si le résultat dérive
 
