@@ -40,14 +40,16 @@ Le néo-brutalisme et le pixel du renard partagent une seule grille de 4 px. Le 
 
 Le site existe en deux versions complètes. Une seule est en ligne à la fois.
 
-| Version | Ce que c'est | Où elle est | En ligne |
-|---|---|---|---|
-| **Pixel et renard** | Direction « Canevas » : la même base tissée avec le pixel art, le renard en mascotte. | branche `canevas` | **oui**, depuis le 1er décembre 2026 |
-| **Néo-brutaliste de base** | Direction « Classeur » : traits d'encre, ombres franches, illustrations au trait. Ni pixels ni renard. | branche `sans-pixels`, étiquette `version-sans-pixels` | non, conservée (en ligne jusqu'au 1er décembre 2026) |
+| Version | Ce que c'est | Où elle est |
+|---|---|---|
+| **Néo-brutaliste de base** | Direction « Classeur » : traits d'encre, ombres franches, illustrations au trait. Ni pixels ni renard. | branche `sans-pixels`, étiquette `version-sans-pixels` |
+| **Pixel et renard** | Direction « Canevas » : la même base tissée avec le pixel art, le renard en mascotte. | branche `canevas` |
+
+**Laquelle est en ligne ?** Celle que nomme le dernier commit « En ligne : … » de `main` (`git fetch && git log -1 --grep='^En ligne' origin/main`). La version pixel et renard a été en ligne quelques heures le 1er décembre 2026 ; la version néo-brutaliste a été remise en ligne le même jour.
 
 La branche `renard-pixels` garde le tout premier essai au renard (archive, remplacé par `canevas`).
 
-GitHub Pages publie la branche `main`, qui ne sert qu'à cela : on travaille sur `canevas` ou sur `sans-pixels`, jamais sur `main`. Changer de version en ligne, c'est donner à `main` le contenu de l'autre version, par un commit ordinaire (rien n'est effacé, l'historique garde tout). Depuis ce dossier :
+GitHub Pages publie la branche `main`, qui ne sert qu'à cela : on travaille sur `canevas` ou sur `sans-pixels`, jamais sur `main`. Une correction de texte faite directement sur `main` disparaît du site à la bascule suivante : il faut la faire sur les deux branches de version. Changer de version en ligne, c'est donner à `main` le contenu de l'autre version, par un commit ordinaire (rien n'est effacé, l'historique garde tout). Depuis ce dossier :
 
 ```bash
 # revenir à la version néo-brutaliste de base
