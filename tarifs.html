@@ -9,12 +9,18 @@
 <meta property="og:description" content="Trame se paie à l'usage : un prix par recrue accueillie, et vos deux premières arrivées offertes. Prix hors taxes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://balthaduchaffaut-dotcom.github.io/trame-site/assets/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trame : préparez chaque arrivée. Le renard de Trame, assis à côté du titre.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFCF6">
 <!-- Site en construction : non indexé. -->
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="assets/logo/trame-symbole.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
-<link rel="preload" href="assets/fonts/dm-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body class="trame" id="top" data-page="tarifs">
@@ -160,7 +166,7 @@
 
   <section id="demo" class="section section--ink" aria-labelledby="demo-title" tabindex="-1">
     <div class="wrap">
-      <p class="tab tab--last" style="--tab-i:6">Démo</p>
+      <a class="tab tab--last" style="--tab-i:6" href="#demo-msg" data-demo="intercalaire">Démo</a>
       <div class="closing">
         <h2 id="demo-title">Voyons Trame sur une de vos arrivées.</h2>
         <div class="closing__side">
@@ -202,7 +208,10 @@
       <span><a href="index.html#mentions">Mentions légales</a> · <a href="index.html#confidentialite">Confidentialité</a></span>
     </div>
   </div>
-  <p class="colophon__mark" aria-hidden="true">Trame</p>
+  <div class="colophon__sign" aria-hidden="true">
+    <img class="renard renard--drapeau colophon__renard" src="assets/renard/drapeau.png" alt="" width="286" height="244" loading="lazy">
+    <p class="colophon__mark">Trame</p>
+  </div>
 </footer>
 
 <script src="site.js"></script>
