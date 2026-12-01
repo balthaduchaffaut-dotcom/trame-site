@@ -5,6 +5,12 @@ const BASE = process.argv[2];
 const c = await chrome();
 const out = []; const ok = (n, v, x = '') => out.push(`${v ? 'PASS' : 'FAIL'}  ${n}${x ? '  — ' + x : ''}`);
 try {
+  // Chaque page charge site.css et site.js avec l'empreinte de leur contenu : après une bascule de version, pas de mélange avec les fichiers gardés par le navigateur.
+  for (const page of ['index.html', 'tarifs.html', 'cas-usage.html']) {
+    await c.go(BASE + page, 1280, 720, false);
+    const v = JSON.parse(await c.ev(`(async()=>{const h=async u=>{const b=await (await fetch(u.split('?')[0],{cache:'no-store'})).arrayBuffer();const d=await crypto.subtle.digest('SHA-1',b);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,8)};const css=document.querySelector('link[rel=stylesheet]').getAttribute('href'),js=document.querySelector('script[src^="site.js"]').getAttribute('src');return JSON.stringify({css,js,okCss:css==='site.css?v='+await h(css),okJs:js==='site.js?v='+await h(js)})})()`));
+    ok(`${page} : feuille de style et script chargés avec leur empreinte`, v.okCss && v.okJs, JSON.stringify(v));
+  }
   for (const page of ['index.html', 'tarifs.html']) for (const [w, h, mob] of [[1440, 800, false], [1280, 720, false], [1024, 768, false], [768, 1024, true], [390, 844, true], [320, 640, true]]) {
     await c.go(BASE + page, w, h, mob);
     const r = JSON.parse(await c.ev(`JSON.stringify({sw:document.documentElement.scrollWidth, h1:document.querySelectorAll('h1').length})`));
