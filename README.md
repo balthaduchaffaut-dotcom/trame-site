@@ -80,6 +80,8 @@ node outils/verifier.mjs http://127.0.0.1:8767/
 node outils/mesurer.mjs http://127.0.0.1:8767/
 ```
 
+Après toute modification de `site.css` ou de `site.js`, lancer `python3 outils/versionner.py` : il met dans les trois pages l'empreinte du contenu (`site.css?v=…`). Sans elle, un navigateur qui a gardé l'ancienne feuille de style l'applique à la nouvelle page, en particulier après une bascule entre les versions du site (c'est arrivé le 1er décembre 2026).
+
 `verifier.mjs` contrôle, sur les trois pages, le débordement, la scène du hero, les visuels, le comparatif, le formulaire, l'absence de requête externe et d'erreur ; `mesurer.mjs` donne la hauteur de chaque section face à l'écran (Chrome requis).
 
 ## À renseigner (en haut de `site.js`)
