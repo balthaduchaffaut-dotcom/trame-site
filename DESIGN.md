@@ -1,5 +1,5 @@
 ---
-name: Trame — site
+name: Ledway — site
 description: Atelier de transmission — papier, encre, pêche ; le savoir rangé en classeur puis tissé en parcours.
 colors:
   papier: "#FFFCF6"
@@ -152,7 +152,7 @@ components:
     padding: "5px 10px"
 ---
 
-# Design System: Trame — site
+# Design System: Ledway — site
 
 ## Overview
 
@@ -166,15 +166,15 @@ Direction imposée par le brief (palette, DM Sans, illustrations). Aucun tirage 
 
 - **Papier** (#FFFCF6) : fond dominant. Le papier des illustrations et pictogrammes a été aplati sur cette valeur exacte avant encodage ; les images se posent sans cadre.
 - **Encre** (#232323) : texte, traits de section, contours, CTA principal, fond de la clôture « La bêta ».
-- **Pêche** (#F6C3A7) : intercalaires, surlignage des titres (bande basse), relief sous les boutons d'encre, aplats de fiches (pictogrammes, formule Équipe, colonne Trame du comparatif), signature géante du pied de page. Du texte en pêche seulement sur l'encre (libellés du bandeau « Vos données », chiffre de la preuve).
+- **Pêche** (#F6C3A7) : intercalaires, surlignage des titres (bande basse), relief sous les boutons d'encre, aplats de fiches (pictogrammes, formule Équipe, colonne Ledway du comparatif), signature géante du pied de page. Du texte en pêche seulement sur l'encre (libellés du bandeau « Vos données », chiffre de la preuve).
 - **Abricot** (#FFF0E5) : bandeau d'introduction, bande de preuve chiffrée, choix sélectionné, confirmation.
-- **Braise** (#A44023) : coches, section active, drapeau, focus, erreurs, en-tête « Trame » du comparatif, et le fond des deux clôtures (inscription, démo). Jamais pour le bouton principal, qui reste en encre.
+- **Braise** (#A44023) : coches, section active, drapeau, focus, erreurs, en-tête « Ledway » du comparatif, et le fond des deux clôtures (inscription, démo). Jamais pour le bouton principal, qui reste en encre.
 - **Secondaire** (#625B54) : texte d'appui sur papier (6,5:1). Sur encre : #D6CCC1 (9,9:1).
 - **Trait** (#B6A99C) : règles fines du relevé, de la grille et des colonnes.
 
 ## Typography
 
-DM Sans seule, locale (latin et latin-ext), graisses variables. Display 600 à −0,04em, équilibré. Le nom est porté par le logo validé (signature SVG : symbole « T » en relief papier sur pêche, puis le mot Trame), à 40 px de haut dans le bandeau et 56 px dans le pied de page. Les chiffres du relevé et de la preuve sont tabulaires. Le texte courant est plafonné à environ 34em.
+DM Sans seule, locale (latin et latin-ext), graisses variables. Display 600 à −0,04em, équilibré. Le nom est porté par le logo validé (signature SVG : symbole « L » en relief papier sur pêche, puis le mot Ledway), à 40 px de haut dans le bandeau et 56 px dans le pied de page. Les chiffres du relevé et de la preuve sont tabulaires. Le texte courant est plafonné à environ 34em.
 
 ## Layout
 
@@ -221,7 +221,7 @@ Rayons : 6 px pour les étiquettes, 8 px pour les contrôles et les cases coché
 - **À faire :**
   - poser les illustrations et pictogrammes directement sur le papier, après aplatissement du fond (`outils/aplatir-papier.py`) ;
   - garder la braise rare ;
-  - faire porter l'action au produit (« Trame prépare », « l'outil prévient ») ou aux personnes.
+  - faire porter l'action au produit (« Ledway prépare », « l'outil prévient ») ou aux personnes.
 - **À éviter :**
   - les mascottes et la personnification ;
   - les cartes ombrées, les pilules, les dégradés, le verre, `mix-blend-mode` et les masques pour cacher un fond ;

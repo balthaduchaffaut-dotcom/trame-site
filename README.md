@@ -1,8 +1,8 @@
-# Trame · site
+# Ledway · site
 
-Site de Trame : accueil, cas d'usage et tarifs. HTML, CSS et JavaScript statiques, sans dépendance ni service tiers chargé.
+Site de Ledway : accueil, cas d'usage et tarifs. HTML, CSS et JavaScript statiques, sans dépendance ni service tiers chargé.
 
-C'est le site de Trame. Il remplace l'ancienne landing Trame (`trame-landing`), dont l'adresse redirige désormais ici. Il est séparé de l'application : on ne se connecte pas sur le site.
+C'est le site de Ledway. Il remplace l'ancienne landing Ledway (`trame-landing`), dont l'adresse redirige désormais ici. Il est séparé de l'application : on ne se connecte pas sur le site.
 
 En ligne : https://balthaduchaffaut-dotcom.github.io/trame-site/ (page `noindex`). Aperçu local :
 
@@ -14,8 +14,8 @@ python3 -m http.server 8767 --directory .
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Accueil (repris de la landing Trame), formulaire d'inscription, mentions légales et confidentialité. |
-| `cas-usage.html` | Cas d'usage : six moments de l'arrivant (Inès, alternante, personne inventée) et six situations d'entreprise, chacune avec ce que fait Trame et d'où il le sait. Ajoutée le 24 novembre 2026 après l'analyse de Weloom. |
+| `index.html` | Accueil (repris de la landing Ledway), formulaire d'inscription, mentions légales et confidentialité. |
+| `cas-usage.html` | Cas d'usage : six moments de l'arrivant (Inès, alternante, personne inventée) et six situations d'entreprise, chacune avec ce que fait Ledway et d'où il le sait. Ajoutée le 24 novembre 2026 après l'analyse de Weloom. |
 | `tarifs.html` | Trois formules, estimation selon le nombre d'arrivées, questions fréquentes, bandeau démo. |
 | `site.css`, `site.js` | Styles et comportements communs (menu des petits écrans, mesure, formulaire, estimation, démo, survol du hero). |
 
@@ -26,7 +26,7 @@ Sur ordinateur, chaque section de l'accueil tient dans la hauteur de l'écran (t
 ## Sections ajoutées après l'analyse de Weloom (17 novembre 2026)
 
 - **Vos données**, sous le hero : hébergement à Paris (Supabase et Vercel) et aucun entraînement d'IA sur les contenus, confirmés par l'équipe.
-- **Comparatif** (`#comparatif`) : trois objections (« On a déjà ChatGPT / Notion / un LMS ») et un tableau ChatGPT, Notion, LMS, Trame. Les cases de Trame ne reprennent que ce que le site affirme déjà ; sur mobile, le tableau défile dans son cadre.
+- **Comparatif** (`#comparatif`) : trois objections (« On a déjà ChatGPT / Notion / un LMS ») et un tableau ChatGPT, Notion, LMS, Ledway. Les cases de Ledway ne reprennent que ce que le site affirme déjà ; sur mobile, le tableau défile dans son cadre.
 - **L'offre gratuite** dans la section Commencer : parti pris (le temps investi fait la qualité, pas la vitesse), ce que vous obtenez, ce que nous demandons, pour qui.
 
 ## Vérifier
